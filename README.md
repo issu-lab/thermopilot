@@ -4,8 +4,8 @@
 
 [![Status](https://img.shields.io/badge/status-active%20development-F0B429?style=flat-square)](#project-status)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.8%2B-41BDF5?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![HACS](https://img.shields.io/badge/HACS-custom%20integration-C346F4?style=flat-square)](https://www.hacs.xyz/)
-[![License](https://img.shields.io/badge/license-MIT-C346F4?style=flat-square)](https://github.com/issu-lab/thermopilot/blob/main/LICENSE)
+[![Marketplace](https://img.shields.io/badge/Marketplace-custom%20integration-F800FF?style=flat-square)](#installation-with-marketplace)
+[![License](https://img.shields.io/badge/license-MIT-F800FF?style=flat-square)](https://github.com/issu-lab/thermopilot/blob/main/LICENSE)
 
 **A configurable native climate controller for Home Assistant.**
 
@@ -111,18 +111,30 @@ sensor can be assigned to its optional `status_entity` setting.
 
 ---
 
-## Installation with HACS
+## Installation with Marketplace
 
-ThermoPilot is available as a custom HACS repository:
+ThermoPilot is available as a custom integration repository. This link opens
+Marketplace on Home Assistant 2026.11 and later and offers to add the custom
+repository if needed; it does not imply inclusion in the default catalog.
 
-1. Open **HACS** in Home Assistant.
-2. Open the top-right menu and select **Custom repositories**.
-3. Add `https://github.com/issu-lab/thermopilot`.
-4. Select **Integration** as the repository type.
-5. Download ThermoPilot.
-6. Restart Home Assistant.
-7. Open **Settings → Devices & services → Add integration**.
-8. Search for **ThermoPilot**.
+<div align="center">
+
+[![Open ThermoPilot in the Home Assistant Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=issu-lab&repository=thermopilot&category=integration)
+
+</div>
+
+1. Open the Marketplace button in your Home Assistant instance.
+2. Confirm adding `issu-lab/thermopilot` as a custom **Integration** repository if prompted.
+3. Download ThermoPilot and restart Home Assistant.
+4. Open **Settings → Devices & services → Add integration**.
+5. Search for **ThermoPilot** and follow the setup flow.
+
+On Home Assistant 2026.10 and earlier, use the existing HACS custom-repository
+menu to add `https://github.com/issu-lab/thermopilot` with type **Integration**,
+then download it and restart Home Assistant. Existing HACS users can keep their
+installation; adding the Marketplace button does not require reinstalling it.
+See the [official repository-link documentation](https://contributors.home-assistant.io/marketplace/guides/catalog/).
+Actual Marketplace installation remains a separate live-system verification.
 
 For local validation before publication, copy `custom_components/thermopilot` into the Home Assistant `custom_components` directory and restart Home Assistant.
 
