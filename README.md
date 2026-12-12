@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/status-active%20development-F0B429?style=flat-square)](#project-status)
+[![Status](https://img.shields.io/badge/status-stable-2EA44F?style=flat-square)](#project-status)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.8%2B-41BDF5?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Marketplace](https://img.shields.io/badge/Marketplace-custom%20integration-F800FF?style=flat-square)](#installation-with-marketplace)
 [![License](https://img.shields.io/badge/license-MIT-F800FF?style=flat-square)](https://github.com/issu-lab/thermopilot/blob/main/LICENSE)
@@ -19,19 +19,17 @@ ThermoPilot creates native climate entities from existing sensors and hardware c
 
 | Field | Current state |
 |---|---|
-| **Maturity** | 🟡 Active Development |
-| **Used in my homelab** | 🟡 Testing |
-| **Recommended for production** | ❌ Not yet |
+| **Maturity** | 🟢 Stable in the maintainer’s test sites |
+| **Used in my homelab** | ✅ Working in both test sites |
+| **Recommended for production** | Validate the hardware strategy and rollback procedure in your installation |
 | **Setup difficulty** | 🟢 Beginner |
-| **Documentation** | ✅ Complete for initial testing |
+| **Documentation** | Installation, configuration and rollback |
 | **Current version** | `0.3.0` |
 | **Minimum Home Assistant** | 2026.8.0 |
 | **Local tests** | 🟡 Initial suite |
-| **Discrete strategy validation** | ❌ Not yet |
-| **Power-feedback strategy validation** | ❌ Not yet |
 
-> [!WARNING]
-> Version 0.3.0 is a testing release. Validate each hardware strategy with the documented rollback procedure before using it in production.
+> [!NOTE]
+> ThermoPilot works reliably in both of my test sites. Validate the hardware strategy and rollback procedure for your own installation.
 
 > [!IMPORTANT]
 > ThermoPilot intentionally remains unavailable during its default 15-second initialization period. Do not operate it from ThermoMatrix or another dashboard until it is online. Commands received during initialization are discarded to ensure that saved state, sensors and the physical device are synchronized correctly.
@@ -330,7 +328,6 @@ NUT support is not implemented in version 0.3.0.
 
 ## Known Limitations
 
-- Production command validation is not yet complete.
 - Discrete commands cannot provide physical feedback.
 - Power feedback cannot identify an ambiguous manually selected HVAC mode.
 - Four standard presets are supported; arbitrary custom presets are planned for a later version.
