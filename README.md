@@ -1,4 +1,8 @@
-![ThermoPilot](assets/thermopilot-banner-light.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/issu-lab/thermopilot/main/assets/thermopilot-banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/issu-lab/thermopilot/main/assets/thermopilot-banner-light.png">
+  <img src="https://raw.githubusercontent.com/issu-lab/thermopilot/main/assets/thermopilot-banner-light.png" alt="ThermoPilot" width="100%">
+</picture>
 
 <div align="center">
 
