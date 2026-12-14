@@ -105,8 +105,9 @@ show_presets: true
 temperature_step: 0.1
 ```
 
-Until automatic discovery is available in ThermoMatrix, the unified Status
-sensor can be assigned to its optional `status_entity` setting.
+ThermoMatrix 1.5.1 automatically discovers the unified Status sensor from
+ThermoPilot 0.3.0 or later through the shared Home Assistant device. The optional
+`status_entity` setting remains available for a manual override.
 
 > [!NOTE]
 > ThermoMatrix is optional. ThermoPilot has no dashboard dependency and remains fully usable with native Home Assistant cards.
