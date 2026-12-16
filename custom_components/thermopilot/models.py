@@ -137,6 +137,22 @@ def power_target_reached(classification: str, turn_on: bool) -> bool:
     return classification == "off"
 
 
+def reported_physical_state(
+    has_power_feedback: bool,
+    power_classification: str,
+    persisted_on: bool,
+) -> tuple[str, str]:
+    """Return the physical state and its evidence quality."""
+    if not has_power_feedback:
+        return ("on" if persisted_on else "off", "estimated")
+    if power_classification == "unknown":
+        return ("unknown", "unknown")
+    return (
+        "on" if power_classification in {"starting", "on"} else "off",
+        "confirmed",
+    )
+
+
 @dataclass
 class ModeState:
     """Persisted settings for one thermal mode."""

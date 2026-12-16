@@ -22,6 +22,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(manifest["version"], version)
         self.assertIn(f'INTEGRATION_VERSION: Final = "{version}"', constants)
         self.assertTrue(manifest["config_flow"])
+        self.assertEqual(manifest["categories"], ["climate"])
 
     def test_hacs_minimum_home_assistant_version(self):
         hacs = json.loads((ROOT / "hacs.json").read_text())
@@ -175,6 +176,13 @@ class PackageTests(unittest.TestCase):
         ):
             self.assertIn(phase, controller)
             self.assertIn(phase, architecture)
+
+    def test_unavailable_power_feedback_reports_unknown_physical_state(self):
+        controller = (INTEGRATION / "controller.py").read_text()
+        models = (INTEGRATION / "models.py").read_text()
+        self.assertIn("reported_physical_state", controller)
+        self.assertIn('if power_classification == "unknown":', models)
+        self.assertIn('self.hvac_action = "unknown"', controller)
 
     def test_single_status_sensor_uses_translated_enum_states(self):
         sensor = (INTEGRATION / "sensor.py").read_text()

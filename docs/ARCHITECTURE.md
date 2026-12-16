@@ -28,7 +28,7 @@ ThermoPilot separates:
 - last selected thermal mode;
 - last physical command state;
 - current HVAC action;
-- observed or estimated physical state;
+- observed, estimated or explicitly unknown physical state;
 - command phase, requested physical state, attempt and pending confirmation;
 - sensor health.
 
@@ -55,6 +55,9 @@ attribute. Its stable values are `idle`, `starting`, `stopping`, `waiting`,
 - Only one physical command transaction runs at a time.
 - Power-feedback retries always re-read power before pulsing the toggle.
 - Power changes observed during command confirmation never start a parallel reconciliation.
+- Configured but unavailable power feedback never promotes persisted physical
+  state to confirmed: physical state and HVAC action remain unknown, commands
+  are blocked and the logical mode is retained only for later reconciliation.
 - Ambiguous manual power activation never selects a mode automatically.
 - Persistent writes use Home Assistant's versioned storage helper.
 - Unloading the integration cancels timers and listeners before final persistence.

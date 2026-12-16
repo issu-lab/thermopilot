@@ -28,7 +28,7 @@ ThermoPilot creates native climate entities from existing sensors and hardware c
 | **Recommended for production** | Validate the hardware strategy and rollback procedure in your installation |
 | **Setup difficulty** | 🟢 Beginner |
 | **Documentation** | Installation, configuration and rollback |
-| **Current version** | `0.3.0` |
+| **Current version** | `0.3.1` |
 | **Minimum Home Assistant** | 2026.8.0 |
 | **Local tests** | 🟡 Initial suite |
 
@@ -327,7 +327,7 @@ Historical site-specific folders may be deleted from production only after the c
 
 A future optional NUT integration may distinguish an integration restart from a confirmed power outage while Home Assistant remains powered by a UPS. It may persist outage and restoration timestamps and trigger discrete-command reconciliation only after mains power returns.
 
-NUT support is not implemented in version 0.3.0.
+NUT support is not implemented in version 0.3.1.
 
 ---
 

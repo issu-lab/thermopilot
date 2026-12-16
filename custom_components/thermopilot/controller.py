@@ -68,6 +68,7 @@ from .models import (
     bounded_dew_point,
     classify_power,
     dry_decision,
+    reported_physical_state,
     dew_point_celsius,
     perceived_temperature,
     power_target_reached,
@@ -365,6 +366,7 @@ class ThermoPilotController:
             self.last_error = "power_sensor_degraded"
             self.commands_blocked = True
             self.command_phase = "unknown"
+            self.hvac_action = "unknown"
             if self._initialized and not self._power_unavailable_cancel:
                 self._power_unavailable_cancel = async_call_later(
                     self.hass,
@@ -425,6 +427,8 @@ class ThermoPilotController:
             if self.power_classification == "unknown":
                 self.commands_blocked = True
                 self.last_error = "power_sensor_degraded"
+                self.command_phase = "unknown"
+                self.hvac_action = "unknown"
                 self._power_unavailable_cancel = async_call_later(
                     self.hass,
                     float(self.option(OPT_POWER_UNAVAILABLE_GRACE)),
@@ -869,6 +873,7 @@ class ThermoPilotController:
         self.last_error = "power_sensor_unavailable"
         self.last_command_result = "feedback_unavailable"
         self.command_phase = "unknown"
+        self.hvac_action = "unknown"
         configured = str(self.option(OPT_NOTIFICATION_SERVICE)).strip()
         if configured and "." in configured and not self._power_outage_notified:
             domain, service = configured.split(".", 1)
@@ -999,6 +1004,11 @@ class ThermoPilotController:
     @property
     def diagnostic_attributes(self) -> dict[str, Any]:
         """Return non-sensitive runtime diagnostics."""
+        physical_state, state_quality = reported_physical_state(
+            self.has_power_feedback,
+            self.power_classification,
+            self.state.physical_on,
+        )
         return {
             "integration_version": INTEGRATION_VERSION,
             "configuration_version": self.entry.version,
@@ -1017,8 +1027,8 @@ class ThermoPilotController:
             "attempt": self.command_attempt,
             "maximum_attempts": self.maximum_attempts,
             "confirmation_pending": self.confirmation_pending,
-            "physical_state": "on" if self.state.physical_on else "off",
-            "state_quality": "confirmed" if self.has_power_feedback else "estimated",
+            "physical_state": physical_state,
+            "state_quality": state_quality,
         }
 
     @property

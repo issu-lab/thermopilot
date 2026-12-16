@@ -4,13 +4,11 @@ All notable changes to ThermoPilot are documented in this file.
 
 The project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased — presentation maintenance, 2026-12-10
+## [0.3.1]
 
-- Migrate the light README banner and social card to approved magenta, retaining
-  the existing logo placement, typography and dimensions.
-- Use one Marketplace installation button and magenta presentation badges;
-  retain text instructions for existing HACS installations.
-- No integration code, runtime version or existing shared footer changes.
+- Report physical state and HVAC action as unknown when configured power feedback is unavailable. Reconcile physical state when feedback returns.
+- Declare the climate category for Marketplace validation and run integration validation nightly.
+- Ship the updated Home Assistant integration icon and repository artwork.
 
 ## [0.3.0] - 2026-09-08
 

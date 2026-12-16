@@ -134,6 +134,28 @@ class PowerFeedbackTests(unittest.TestCase):
         self.assertFalse(models.power_target_reached("on", False))
         self.assertFalse(models.power_target_reached("unknown", False))
 
+    def test_missing_feedback_never_confirms_persisted_on_state(self):
+        self.assertEqual(
+            models.reported_physical_state(True, "unknown", True),
+            ("unknown", "unknown"),
+        )
+
+    def test_valid_feedback_reports_measured_state_as_confirmed(self):
+        self.assertEqual(
+            models.reported_physical_state(True, "off", True),
+            ("off", "confirmed"),
+        )
+        self.assertEqual(
+            models.reported_physical_state(True, "starting", False),
+            ("on", "confirmed"),
+        )
+
+    def test_without_feedback_persisted_state_remains_estimated(self):
+        self.assertEqual(
+            models.reported_physical_state(False, "unknown", True),
+            ("on", "estimated"),
+        )
+
 
 class PersistenceTests(unittest.TestCase):
     def test_first_start_is_off_with_home_targets(self):
